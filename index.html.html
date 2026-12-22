@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrea Ramírez | Bilingual Executive Assistant &amp; Operations Coordinator</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Central asset configuration for GitHub Pages root deployment (index.html + local files)
+    const PUBLIC_ASSETS = {
+      profilePhoto: 'https://andrearvirtual-debug.github.io/Andrea_Ramirez_Porfolio/photo.png.jpg',
+      videoUrl: '',
+      certificates: {
+        efset: './efset.pdf.pdf',
+        cambridge: './cambridge.jpg.jpg',
+        'cambridge-2': './cambridge.jpg.jpg',
+        disc: './disc.pdf.pdf',
+        mbti: './mbti.jpg.jpg',
+        diploma: './diploma.jpg.jpeg',
+        'zapier-01': './zapier-01.pdf.pdf',
+        'zapier-02': './zapier-02.pdf.pdf',
+      },
+    };
+
+    const I18N = {
+      en: {
+        nav_about: 'About', nav_exp: 'Experience', nav_skills: 'Skills & Tools', nav_creds: 'Credentials', nav_video: 'Video Intro', nav_contact: 'Contact',
+        hero_badge: 'Global Remote Ready • Bilingual EN/ES • Caracas, Venezuela',
+        hero_subtitle: 'Executive Assistant • Operations Coordinator • Bilingual Customer Service Specialist',
+        hero_summary: 'Adaptable bilingual professional with 6+ years across multi-site storage operations, executive support, public-sector administration, CRM coordination, and customer service etiquette.',
+        btn_copy_email: 'Copy Email',
+        btn_replace_photo: 'Replace Photo',
+        btn_reset_photo: 'Reset',
+        photo_fallback_note: 'Illustrated executive portrait active (persists locally)',
+        photo_data_note: 'Sandboxed previews cannot read local disk files like Andrea.Ramirez.Photo (2).jpg automatically. Upload once to crop & save in this browser.',
+        photo_modal_title: 'Upload & Crop Portrait',
+        photo_modal_sub: 'Saved locally in your browser (localStorage).',
+        btn_choose_file: 'Choose Image File',
+        crop_zoom: 'Zoom', crop_x: 'Horizontal', crop_y: 'Vertical',
+        btn_cancel: 'Cancel', btn_save_photo: 'Save Portrait',
+        stat_exp: 'Global Experience', stat_exp_sub: 'Operations, admin & service',
+        stat_sites: 'Storage Facilities', stat_sites_sub: 'Onepilot / White Label portfolio',
+        stat_lang: 'EN / ES Bilingual', stat_lang_sub: '1 of 4 bilingual agents',
+        stat_disc: 'DISC Technician', stat_disc_sub: 'Structured, calm execution',
+        exp_kicker: 'Career Trajectory', exp_title: 'Work Experience', exp_hint: 'Click any role to expand or collapse.',
+        skills_kicker: 'Capabilities', skills_title: 'Skills & Tools',
+        filter_all: 'All', filter_ops: 'Ops & CRM', filter_comm: 'Communication', filter_admin: 'Admin & AI',
+        creds_kicker: 'Verified Records', creds_title: 'Credentials & Assessments',
+        creds_subtitle: 'Verified language scores, behavioral assessments, and education records. Click any card to inspect details and verification info.',
+        btn_upload_creds: '+ Upload JPG / PDF',
+        dropzone_text: 'Drag & drop certificate images or PDFs here to attach them as local previews (no server re-upload required).',
+        itelca_label: 'Education Note (ITELCA):',
+        itelca_note: "Associate's Degree in Nursing Assistant (2018–2021) at Luisa Cáceres de Arismendi Technical Institute (Caracas) is listed in education records; certificate scan not yet attached.",
+        video_kicker: 'Introduction', video_title: 'Video Intro Embedder',
+        video_desc: 'Paste a Loom, YouTube, or Google Drive link to preview your introduction video here.',
+        btn_embed_video: 'Preview Video', video_placeholder_title: 'No video link loaded yet', video_placeholder_sub: 'Supports Loom, YouTube, and Google Drive share URLs.',
+        contact_kicker: 'Contact', refs_kicker: 'References', footer_note: 'Global Bilingual Executive Portfolio',
+        privacy_title: 'Privacy Reminder:',
+        privacy_msg: 'Before sharing your High School Diploma publicly, mask or blur your ID number (Cédula de Identidad) on the image.',
+        copied_msg: 'Copied andrearvirtual@gmail.com to clipboard.',
+        photo_saved_msg: 'Portrait saved locally for this browser.',
+        photo_reset_msg: 'Restored default executive portrait.',
+      },
+      es: {
+        nav_about: 'Perfil', nav_exp: 'Experiencia', nav_skills: 'Habilidades', nav_creds: 'Credenciales', nav_video: 'Video', nav_contact: 'Contacto',
+        hero_badge: 'Lista para Remoto Global • Bilingüe EN/ES • Caracas, Venezuela',
+        hero_subtitle: 'Asistente Ejecutiva • Coordinadora de Operaciones • Especialista Bilingüe en Atención al Cliente',
+        hero_summary: 'Profesional bilingüe adaptable con 6+ años en operaciones de storage multi-sitio, soporte ejecutivo, administración pública, coordinación en CRM y etiqueta de servicio al cliente.',
+        btn_copy_email: 'Copiar Correo',
+        btn_replace_photo: 'Cambiar Foto',
+        btn_reset_photo: 'Restaurar',
+        photo_fallback_note: 'Retrato ejecutivo ilustrado activo (guardado localmente)',
+        photo_data_note: 'Las vistas previas aisladas no pueden leer archivos locales como Andrea.Ramirez.Photo (2).jpg solos. Súbela una vez para recortar y guardar aquí.',
+        photo_modal_title: 'Subir y Recortar Retrato',
+        photo_modal_sub: 'Guardado localmente en tu navegador (localStorage).',
+        btn_choose_file: 'Elegir Archivo de Imagen',
+        crop_zoom: 'Zoom', crop_x: 'Horizontal', crop_y: 'Vertical',
+        btn_cancel: 'Cancelar', btn_save_photo: 'Guardar Retrato',
+        stat_exp: 'Experiencia Global', stat_exp_sub: 'Operaciones, admin y servicio',
+        stat_sites: 'Sedes de Storage', stat_sites_sub: 'Portafolio Onepilot / White Label',
+        stat_lang: 'Bilingüe EN / ES', stat_lang_sub: '1 de 4 agentes bilingües',
+        stat_disc: 'DISC Técnico', stat_disc_sub: 'Ejecución estructurada y serena',
+        exp_kicker: 'Trayectoria', exp_title: 'Experiencia Laboral', exp_hint: 'Haz clic en cualquier cargo para expandir o contraer.',
+        skills_kicker: 'Capacidades', skills_title: 'Habilidades y Herramientas',
+        filter_all: 'Todo', filter_ops: 'Ops y CRM', filter_comm: 'Comunicación', filter_admin: 'Admin e IA',
+        creds_kicker: 'Registros Verificados', creds_title: 'Credenciales y Evaluaciones',
+        creds_subtitle: 'Resultados de idioma, evaluaciones conductuales y formación académica. Haz clic en cualquier tarjeta para ver el detalle y verificación.',
+        btn_upload_creds: '+ Subir JPG / PDF',
+        dropzone_text: 'Arrastra y suelta imágenes o PDFs de certificados aquí para previsualizarlos localmente.',
+        itelca_label: 'Nota Académica (ITELCA):',
+        itelca_note: 'TSU / Técnico Asistente de Enfermería (2018–2021) en el Instituto Técnico Luisa Cáceres de Arismendi (Caracas) figura en antecedentes; escaneo pendiente.',
+        video_kicker: 'Presentación', video_title: 'Insertar Video de Presentación',
+        video_desc: 'Pega un enlace de Loom, YouTube o Google Drive para previsualizar tu video aquí.',
+        btn_embed_video: 'Ver Video', video_placeholder_title: 'Aún no has cargado un video', video_placeholder_sub: 'Compatible con enlaces de Loom, YouTube y Google Drive.',
+        contact_kicker: 'Contacto', refs_kicker: 'Referencias', footer_note: 'Portafolio Ejecutivo Bilingüe Global',
+        privacy_title: 'Recordatorio de Privacidad:',
+        privacy_msg: 'Antes de compartir públicamente tu título de bachiller, oculta o difumina tu número de cédula en la imagen.',
+        copied_msg: 'Correo andrearvirtual@gmail.com copiado.',
+        photo_saved_msg: 'Retrato guardado localmente en este navegador.',
+        photo_reset_msg: 'Se restauró el retrato ejecutivo predeterminado.',
+      },
+    };
+
+    const EXPERIENCES = [
+      {
+        org: 'Onepilot (White Label Storage)',
+        dates: 'June 2026 – December 2026',
+        role_en: 'Operations & Billing Support Specialist (Bilingual – Storage Portfolio)',
+        role_es: 'Especialista de Operaciones y Facturación (Bilingüe – Portafolio de Storage)',
+        open: true,
+        bullets_en: [
+          'Managed tickets and inbound calls across ~50 storage facilities, evaluating escalations and executing resolution protocols.',
+          'Processed payments, reservations, unit transfers, and space additions; coordinated directly with local facility managers.',
+          'Performed outbound callbacks with reassuring updates until resolution; 1 of 4 bilingual agents (EN/ES).',
+        ],
+        bullets_es: [
+          'Gestión de tickets y llamadas en ~50 sedes de storage, evaluando escalaciones y protocolos de resolución.',
+          'Procesamiento de pagos, reservas, transferencias y adiciones de unidades con coordinación directa de gerentes.',
+          'Seguimiento proactivo con actualizaciones claras hasta el cierre; 1 de 4 agentes bilingües (EN/ES).',
+        ],
+      },
+      {
+        org: 'Myselfteam',
+        dates: 'January 2024 – November 2024',
+        role_en: 'Jr. Bilingual Virtual Assistant',
+        role_es: 'Asistente Virtual Bilingüe Jr.',
+        open: false,
+        bullets_en: [
+          'Handled CRM calls, scheduled test drives, verified vehicle insurance, and supported 2 executives.',
+          'Managed social media uploads (Reels, Shorts), Google My Business, inventory orders, and meeting prep.',
+        ],
+        bullets_es: [
+          'Gestión de llamadas en CRM, agendamiento de pruebas, verificación de seguros y apoyo a 2 ejecutivos.',
+          'Publicación de Reels/Shorts, Google My Business, pedidos de inventario y preparación de reuniones.',
+        ],
+      },
+      {
+        org: 'Chacao Municipal Council',
+        dates: 'February 2022 – December 2022',
+        role_en: 'Administrative Support / Professional C',
+        role_es: 'Soporte Administrativo / Profesional C',
+        open: false,
+        bullets_en: [
+          'Supported senior leadership with calendars, correspondence, contracts, service histories, and domestic/international travel.',
+          'Handled expense reports, invoice processing, digital filing, and financial data accuracy.',
+        ],
+        bullets_es: [
+          'Apoyo a liderazgo con agendas, correspondencia, contratos, historiales y logística de viajes.',
+          'Reportes de gastos, facturación, archivo digital y precisión de datos financieros.',
+        ],
+      },
+      {
+        org: "Chacao Mayor's Office",
+        dates: 'June 2019 – October 2021',
+        role_en: 'Water Well Operator & Customer Service',
+        role_es: 'Operadora de Pozos y Atención al Cliente',
+        open: false,
+        bullets_en: [
+          'Coordinated cistern-level logistics and water distribution in a critical service delivery environment.',
+          'Delivered phone, in-person, and community-conference customer support for requests and collections.',
+        ],
+        bullets_es: [
+          'Coordinación logística de cisternas y distribución de agua en entorno de servicio crítico.',
+          'Atención telefónica, presencial y comunitaria para solicitudes, cobranzas y consultas.',
+        ],
+      },
+    ];
+
+    const SKILLS = [
+      { name: 'Google Workspace', cat: 'admin', tag: 'Docs, Sheets, Gmail' },
+      { name: 'Microsoft Office Suite', cat: 'admin', tag: 'Word, Excel, PPT' },
+      { name: 'QuickBooks', cat: 'admin', tag: 'Billing & Records' },
+      { name: 'AI Workflows', cat: 'admin', tag: 'Prompting & SOPs' },
+      { name: 'ClickUp', cat: 'ops', tag: 'Task Tracking' },
+      { name: 'Asana', cat: 'ops', tag: 'Workflows' },
+      { name: 'CRM Platforms', cat: 'ops', tag: 'Tickets & Pipelines' },
+      { name: 'Slack', cat: 'comm', tag: 'Team Messaging' },
+      { name: 'Zoom', cat: 'comm', tag: 'Meetings & Calls' },
+    ];
+
+    const CREDENTIALS = [
+      {
+        id: 'efset',
+        badge: 'C1 Advanced',
+        title_en: 'EF SET English Certificate',
+        title_es: 'Certificado de Inglés EF SET',
+        org: 'EF Standard English Test',
+        date: '21 Dec 2026',
+        summary_en: 'Score: 65/100 overall — Reading C1 (62), Listening C2 (72), Writing B2 (51), Speaking C2 (73).',
+        summary_es: 'Puntaje: 65/100 global — Lectura C1 (62), Escucha C2 (72), Escritura B2 (51), Habla C2 (73).',
+        verifyUrl: 'https://cert.efset.org/b1sWMg',
+        verifyLabel: 'cert.efset.org/b1sWMg',
+        isDiploma: false,
+      },
+      {
+        id: 'cambridge',
+        badge: '25 / 25',
+        title_en: 'Cambridge English Test Results',
+        title_es: 'Resultados Cambridge English Test',
+        org: 'Cambridge English',
+        date: '23 Jun 2026',
+        summary_en: 'Scored 25 out of 25 on the online readiness check; used as a general & business English reference.',
+        summary_es: 'Resultado de 25/25 en prueba diagnóstica; referencia de inglés general y de negocios.',
+        verifyUrl: '',
+        verifyLabel: '',
+        isDiploma: false,
+      },
+      {
+        id: 'cambridge-2',
+        badge: 'Cambridge II',
+        title_en: 'Cambridge English Assessment (Part 2)',
+        title_es: 'Evaluación Cambridge English (Parte 2)',
+        org: 'Cambridge English',
+        date: '2026',
+        summary_en: 'Additional Cambridge English credential included in your portfolio folder.',
+        summary_es: 'Credencial adicional de Cambridge English incluida en tu carpeta del portafolio.',
+        verifyUrl: '',
+        verifyLabel: '',
+        isDiploma: false,
+      },
+      {
+        id: 'disc',
+        badge: 'Technician',
+        title_en: 'Tony Robbins DISC & Motivators Report',
+        title_es: 'Reporte DISC y Motivadores — Tony Robbins',
+        org: 'Assessments 24x7 (ASI Certified Ref.)',
+        date: '6/23/2026',
+        summary_en: 'Behavioral Style: Technician. Emphasizes quality standards, structured follow-through, and analytical problem-solving.',
+        summary_es: 'Estilo conductual: Technician. Destaca estándares de calidad, seguimiento estructurado y resolución analítica.',
+        verifyUrl: '',
+        verifyLabel: '',
+        isDiploma: false,
+      },
+      {
+        id: 'mbti',
+        badge: 'ENTJ-A',
+        title_en: '16Personalities Assessment',
+        title_es: 'Evaluación 16Personalities',
+        org: '16Personalities',
+        date: 'Jun 2026',
+        summary_en: 'Personality Type: Commander (ENTJ-A) — decisive coordination, clarity, and operational ownership.',
+        summary_es: 'Tipo de personalidad: Commander (ENTJ-A) — coordinación resolutiva, claridad y criterio operativo.',
+        verifyUrl: '',
+        verifyLabel: '',
+        isDiploma: false,
+      },
+      {
+        id: 'diploma',
+        badge: 'Diploma',
+        title_en: 'High School Diploma — Bachiller Mención Ciencia',
+        title_es: 'Título de Bachiller Mención Ciencia',
+        org: 'U.E.P. Colegio Juana de Arco, Caracas',
+        date: '2008',
+        summary_en: 'Secondary education diploma awarded in Caracas, Venezuela (Andrea.Ramirez.high.school.diploma (1).jpeg).',
+        summary_es: 'Título de educación media otorgado en Caracas, Venezuela (Andrea.Ramirez.high.school.diploma (1).jpeg).',
+        verifyUrl: '',
+        verifyLabel: '',
+        isDiploma: true,
+      },
+      {
+        id: 'zapier-01',
+        badge: 'Zapier AI',
+        title_en: '01 Chat: Turn AI conversations into finished work',
+        title_es: '01 Chat: Turn AI conversations into finished work',
+        org: 'Zapier Academy • ID: 1E80B328',
+        date: '16 Dec 2026',
+        summary_en: 'Certification of completion for Andrea Carolina Ramirez focused on turning AI conversations into polished deliverables.',
+        summary_es: 'Certificación de finalización para Andrea Carolina Ramirez enfocada en convertir conversaciones de IA en entregables listos.',
+        verifyUrl: '',
+        verifyLabel: '',
+        isDiploma: false,
+      },
+      {
+        id: 'zapier-02',
+        badge: 'Zapier AI',
+        title_en: '02 Delegate: Let AI take action in your apps',
+        title_es: '02 Delegate: Let AI take action in your apps',
+        org: 'Zapier Academy • ID: 54850F4B',
+        date: '17 Dec 2026',
+        summary_en: 'Certification of completion for Andrea Carolina Ramirez covering AI-driven app delegation and automated workflows.',
+        summary_es: 'Certificación de finalización para Andrea Carolina Ramirez sobre delegación con IA y flujos automatizados en apps.',
+        verifyUrl: '',
+        verifyLabel: '',
+        isDiploma: false,
+      },
+    ];
+
+    let currentLang = 'en';
+    const uploadedPreviews = {};
+
+    function renderExperiences() {
+      const wrap = document.getElementById('experienceList');
+      wrap.innerHTML = EXPERIENCES.map((exp, i) => {
+        const role = currentLang === 'en' ? exp.role_en : exp.role_es;
+        const bullets = currentLang === 'en' ? exp.bullets_en : exp.bullets_es;
+        return `
+          <div class="border border-slate-200 rounded-2xl overflow-hidden bg-surface/60">
+            <button type="button" onclick="toggleExpRow(${i})" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-slate-50 transition-colors">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">${exp.org}</span>
+                  <span class="text-xs text-slate-500 font-medium">${exp.dates}</span>
+                </div>
+                <h3 class="mt-1.5 text-base sm:text-lg font-bold text-navy">${role}</h3>
+              </div>
+              <span id="chev-${i}" class="text-slate-400 text-lg transition-transform ${exp.open ? 'rotate-180' : ''}">&#9662;</span>
+            </button>
+            <div id="exp-body-${i}" class="${exp.open ? '' : 'hidden'} px-6 py-4 border-t border-slate-200 bg-white">
+              <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-600">
+                ${bullets.map(b => `<li>${b}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleExpRow(i) {
+      EXPERIENCES[i].open = !EXPERIENCES[i].open;
+      renderExperiences();
+    }
+
+    function renderSkills(filter = 'all') {
+      const grid = document.getElementById('skillsGrid');
+      const items = filter === 'all' ? SKILLS : SKILLS.filter(s => s.cat === filter);
+      grid.innerHTML = items.map(s => `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm">
+          <span class="font-semibold text-sm text-navy">${s.name}</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">${s.tag}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderCredentials() {
+      const grid = document.getElementById('credentialsGrid');
+      grid.innerHTML = CREDENTIALS.map(c => {
+        const title = currentLang === 'en' ? c.title_en : c.title_es;
+        const summary = currentLang === 'en' ? c.summary_en : c.summary_es;
+        const publicUrl = PUBLIC_ASSETS.certificates[c.id];
+        const hasFile = Boolean(uploadedPreviews[c.id] || publicUrl);
+        return `
+          <article onclick="openCredModal('${c.id}')" class="cursor-pointer rounded-2xl border ${hasFile ? 'border-teal-300' : 'border-slate-200'} bg-surface p-6 shadow-sm hover:border-indigoAccent hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">${c.badge}</span>
+                <span class="text-xs text-slate-500">${c.date}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-navy">${title}</h3>
+              <p class="text-xs font-medium text-tealAccent mt-0.5">${c.org}</p>
+              <p class="text-sm text-slate-600 mt-3 line-clamp-3">${summary}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-semibold">
+              <span class="${hasFile ? 'text-tealAccent' : 'text-slate-400'}">${hasFile ? 'Document available' : 'View details'}</span>
+              <span class="text-indigoAccent">Open &rarr;</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openCredModal(id) {
+      const c = CREDENTIALS.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('modalTitle').textContent = currentLang === 'en' ? c.title_en : c.title_es;
+      document.getElementById('modalMeta').textContent = `${c.org} • ${c.date}`;
+      document.getElementById('modalSummary').textContent = currentLang === 'en' ? c.summary_en : c.summary_es;
+
+      const preview = document.getElementById('modalPreview');
+      const localFile = uploadedPreviews[c.id];
+      const publicUrl = (PUBLIC_ASSETS.certificates?.[c.id] || '').trim();
+      if (localFile) {
+        const safeUrl = String(localFile.url || '').replace(/"/g, '&quot;');
+        preview.innerHTML = localFile.type === 'application/pdf'
+          ? `<iframe src="${safeUrl}" class="w-full h-96 rounded-lg border border-slate-200 bg-white" title="${c.title_en}"></iframe>
+             <div class="mt-3 flex justify-end"><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-slate-800">Open PDF in new tab &nearr;</a></div>`
+          : `<img src="${safeUrl}" alt="${c.title_en}" class="w-full max-h-96 object-contain rounded-lg mx-auto bg-white" />`;
+      } else if (publicUrl) {
+        const safeUrl = String(publicUrl).replace(/"/g, '&quot;');
+        const lower = publicUrl.toLowerCase();
+        const isDrive = publicUrl.includes('drive.google.com');
+        const isPdf = lower.endsWith('.pdf') || isDrive;
+        const embedSrc = publicUrl.includes('drive.google.com/file/d/')
+          ? publicUrl.replace(/\/view.*$/, '/preview')
+          : publicUrl;
+        const safeEmbed = String(embedSrc).replace(/"/g, '&quot;');
+        if (isPdf) {
+          preview.innerHTML = `
+            <iframe src="${safeEmbed}" class="w-full h-96 rounded-lg border border-slate-200 bg-white" title="${c.title_en}"></iframe>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-slate-500">File: ${publicUrl}</span>
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-slate-800">Open document &nearr;</a>
+            </div>`;
+        } else {
+          preview.innerHTML = `
+            <img id="certImg_${c.id}" src="${safeUrl}" alt="${c.title_en}"
+              onload="this.classList.remove('hidden');"
+              onerror="this.remove(); const fb=document.getElementById('certFb_${c.id}'); if(fb) fb.classList.remove('hidden');"
+              class="w-full max-h-96 object-contain rounded-lg mx-auto bg-white" />
+            <div id="certFb_${c.id}" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-2">
+              <div class="font-semibold">Could not load image: <code class="bg-white px-1.5 py-0.5 rounded">${publicUrl}</code></div>
+              <p>Check that the file is uploaded next to index.html with the exact same name and extension.</p>
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex px-3 py-1.5 rounded-lg bg-navy text-white font-semibold">Try direct link &nearr;</a>
+            </div>`;
+        }
+      } else {
+        preview.innerHTML = `
+          <div class="text-center py-4 space-y-2">
+            <p class="text-slate-600 font-medium">No file linked yet for this credential.</p>
+            <p class="text-xs text-slate-500">Add its filename in <code class="bg-slate-100 px-1.5 py-0.5 rounded">PUBLIC_ASSETS.certificates.${c.id}</code> (or use <code class="bg-slate-100 px-1.5 py-0.5 rounded">?edit=true</code> to preview locally).</p>
+          </div>`;
+      }
+
+      const verifyWrap = document.getElementById('modalVerifyWrap');
+      const verifyLink = document.getElementById('modalVerifyLink');
+      if (c.verifyUrl) {
+        verifyLink.href = c.verifyUrl;
+        verifyLink.textContent = `Verify: ${c.verifyLabel} ↗`;
+        verifyWrap.classList.remove('hidden');
+      } else {
+        verifyWrap.classList.add('hidden');
+      }
+
+      const privacyNote = document.getElementById('modalPrivacyNote');
+      if (c.isDiploma) {
+        privacyNote.innerHTML = `<strong>${I18N[currentLang].privacy_title}</strong> ${I18N[currentLang].privacy_msg}`;
+        privacyNote.classList.remove('hidden');
+      } else {
+        privacyNote.classList.add('hidden');
+      }
+
+      document.getElementById('credModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCredModal() {
+      document.getElementById('credModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    const PHOTO_STORAGE_KEY = 'andrea_ramirez_portfolio_photo_v1';
+    let cropSourceImg = null;
+
+    function openPhotoModal() {
+      document.getElementById('photoModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      drawCropCanvas();
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photoModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function applySavedPhoto(dataUrl) {
+      const heroImg = document.getElementById('profilePhotoImg');
+      const heroFallback = document.getElementById('profileSvgFallback');
+      const headerImg = document.getElementById('headerAvatarImg');
+      const headerFallback = document.getElementById('headerAvatarFallback');
+      const resetBtn = document.getElementById('resetPhotoBtn');
+
+      const showFallback = () => {
+        if (heroImg) { heroImg.removeAttribute('src'); heroImg.classList.add('hidden'); }
+        if (heroFallback) heroFallback.classList.remove('hidden');
+        if (headerImg) { headerImg.removeAttribute('src'); headerImg.classList.add('hidden'); }
+        if (headerFallback) headerFallback.classList.remove('hidden');
+      };
+
+      const cleanUrl = (dataUrl || '').trim();
+      if (cleanUrl) {
+        if (heroImg) {
+          heroImg.onerror = showFallback;
+          heroImg.onload = () => {
+            heroImg.classList.remove('hidden');
+            if (heroFallback) heroFallback.classList.add('hidden');
+          };
+          heroImg.src = cleanUrl;
+        }
+        if (headerImg) {
+          headerImg.onerror = showFallback;
+          headerImg.onload = () => {
+            headerImg.classList.remove('hidden');
+            if (headerFallback) headerFallback.classList.add('hidden');
+          };
+          headerImg.src = cleanUrl;
+        }
+        if (resetBtn) resetBtn.classList.remove('hidden');
+      } else {
+        showFallback();
+        if (resetBtn) resetBtn.classList.add('hidden');
+      }
+    }
+
+    function drawCropCanvas() {
+      const canvas = document.getElementById('cropCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (!cropSourceImg) return;
+
+      const zoom = parseFloat(document.getElementById('cropZoom').value || '1');
+      const offsetX = parseFloat(document.getElementById('cropX').value || '0');
+      const offsetY = parseFloat(document.getElementById('cropY').value || '0');
+
+      const scale = Math.max(canvas.width / cropSourceImg.width, canvas.height / cropSourceImg.height) * zoom;
+      const drawW = cropSourceImg.width * scale;
+      const drawH = cropSourceImg.height * scale;
+      const dx = (canvas.width - drawW) / 2 + offsetX;
+      const dy = (canvas.height - drawH) / 2 + offsetY;
+      ctx.drawImage(cropSourceImg, dx, dy, drawW, drawH);
+    }
+
+    function saveCroppedPhoto() {
+      const canvas = document.getElementById('cropCanvas');
+      if (!canvas) return;
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+      try {
+        localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
+      } catch (_) {}
+      applySavedPhoto(dataUrl);
+      closePhotoModal();
+      showToast(I18N[currentLang].photo_saved_msg);
+    }
+
+    function resetProfilePhoto() {
+      try {
+        localStorage.removeItem(PHOTO_STORAGE_KEY);
+      } catch (_) {}
+      cropSourceImg = null;
+      applySavedPhoto(PUBLIC_ASSETS.profilePhoto || null);
+      showToast(I18N[currentLang].photo_reset_msg);
+    }
+
+    function initPortfolioListeners() {
+      const photoInput = document.getElementById('profilePhotoInput');
+      if (photoInput) {
+        photoInput.addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+              cropSourceImg = img;
+              const zoomEl = document.getElementById('cropZoom');
+              const xEl = document.getElementById('cropX');
+              const yEl = document.getElementById('cropY');
+              if (zoomEl) zoomEl.value = '1';
+              if (xEl) xEl.value = '0';
+              if (yEl) yEl.value = '0';
+              drawCropCanvas();
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        });
+      }
+
+      ['cropZoom', 'cropX', 'cropY'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', drawCropCanvas);
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-indigoAccent';
+          });
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy text-white';
+          renderSkills(btn.dataset.filter);
+        });
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+    }
+
+    function embedVideo() {
+      const url = document.getElementById('videoUrlInput').value.trim();
+      const box = document.getElementById('videoFrameBox');
+      if (!url) return;
+      let embed = null;
+      const loom = url.match(/loom\.com\/share\/([a-zA-Z0-9]+)/);
+      const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+      const drive = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (loom) embed = `https://www.loom.com/embed/${loom[1]}`;
+      else if (yt) embed = `https://www.youtube.com/embed/${yt[1]}`;
+      else if (drive) embed = `https://drive.google.com/file/d/${drive[1]}/preview`;
+
+      box.innerHTML = embed
+        ? `<iframe src="${embed}" class="w-full h-full border-0 rounded-xl" allowfullscreen></iframe>`
+        : `<a href="${url}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-indigoAccent text-white text-sm font-semibold">Open Link &nearr;</a>`;
+    }
+
+    function copyEmail() {
+      const ta = document.createElement('textarea');
+      ta.value = 'andrearvirtual@gmail.com';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      showToast(I18N[currentLang].copied_msg);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('langEnBtn').className = lang === 'en'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-navy text-white transition-colors'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy transition-colors';
+      document.getElementById('langEsBtn').className = lang === 'es'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-navy text-white transition-colors'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy transition-colors';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      renderExperiences();
+      renderCredentials();
+    }
+
+    function initPortfolioApp() {
+      initPortfolioListeners();
+
+      const isEditMode = new URLSearchParams(window.location.search).get('edit') === 'true';
+      if (isEditMode) {
+        document.querySelectorAll('.edit-only').forEach(el => el.classList.remove('hidden'));
+      }
+
+      if (document.getElementById('experienceList')) renderExperiences();
+      if (document.getElementById('skillsGrid')) renderSkills('all');
+      if (document.getElementById('credentialsGrid')) renderCredentials();
+
+      if (PUBLIC_ASSETS.profilePhoto) {
+        applySavedPhoto(PUBLIC_ASSETS.profilePhoto);
+      } else {
+        try {
+          const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
+          if (savedPhoto) applySavedPhoto(savedPhoto);
+        } catch (_) {}
+      }
+
+      const videoInput = document.getElementById('videoUrlInput');
+      if (PUBLIC_ASSETS.videoUrl && videoInput) {
+        videoInput.value = PUBLIC_ASSETS.videoUrl;
+        embedVideo();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortfolioApp);
+    } else {
+      initPortfolioApp();
+    }
+  </script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: '#0f172a',
+            surface: '#f8fafc',
+            indigoAccent: '#4f46e5',
+            tealAccent: '#0d9488'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-slate-800 font-sans antialiased">
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#about" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full overflow-hidden bg-navy text-white flex items-center justify-center text-xs font-bold shrink-0">
+          <img id="headerAvatarImg" src="" alt="Andrea Ramírez" class="hidden w-full h-full object-cover" />
+          <span id="headerAvatarFallback">AR</span>
+        </div>
+        <span class="font-bold text-navy text-sm sm:text-base tracking-tight">Andrea Ramírez</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#about" data-i18n="nav_about" class="hover:text-navy transition-colors">About</a>
+        <a href="#experience" data-i18n="nav_exp" class="hover:text-navy transition-colors">Experience</a>
+        <a href="#skills" data-i18n="nav_skills" class="hover:text-navy transition-colors">Skills &amp; Tools</a>
+        <a href="#credentials" data-i18n="nav_creds" class="hover:text-navy transition-colors">Credentials</a>
+        <a href="#video" data-i18n="nav_video" class="hover:text-navy transition-colors">Video Intro</a>
+        <a href="#contact" data-i18n="nav_contact" class="hover:text-navy transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center bg-slate-100 rounded-xl p-1">
+          <button id="langEnBtn" type="button" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-navy text-white transition-colors">EN</button>
+          <button id="langEsBtn" type="button" onclick="setLang('es')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy transition-colors">ES</button>
+        </div>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu">
+          &#9776;
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#about" data-i18n="nav_about" class="block py-1">About</a>
+      <a href="#experience" data-i18n="nav_exp" class="block py-1">Experience</a>
+      <a href="#skills" data-i18n="nav_skills" class="block py-1">Skills &amp; Tools</a>
+      <a href="#credentials" data-i18n="nav_creds" class="block py-1">Credentials</a>
+      <a href="#video" data-i18n="nav_video" class="block py-1">Video Intro</a>
+      <a href="#contact" data-i18n="nav_contact" class="block py-1">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / About Section with discreet circular portrait -->
+    <section id="about" class="py-12 sm:py-16 bg-gradient-to-b from-white to-surface border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
+          <!-- Discreet circular portrait -->
+          <div class="relative shrink-0">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-indigo-200 bg-navy shadow-md flex items-center justify-center">
+              <img id="profilePhotoImg" src="" alt="Andrea Ramírez" class="hidden w-full h-full object-cover" />
+              <span id="profileSvgFallback" class="text-white text-2xl font-bold">AR</span>
+            </div>
+            <!-- Owner-only edit button (?edit=true) -->
+            <button type="button" onclick="openPhotoModal()" class="edit-only hidden absolute bottom-0 right-0 w-8 h-8 rounded-full bg-indigoAccent text-white shadow flex items-center justify-center text-xs hover:bg-indigo-700" title="Replace Photo">
+              &#128247;
+            </button>
+          </div>
+
+          <div class="flex-1">
+            <span data-i18n="hero_badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-tealAccent border border-teal-200 mb-3">
+              Global Remote Ready • Bilingual EN/ES • Caracas, Venezuela
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">Andrea Ramírez</h1>
+            <p data-i18n="hero_subtitle" class="mt-1 text-base sm:text-lg font-semibold text-indigoAccent">
+              Executive Assistant • Operations Coordinator • Bilingual Customer Service Specialist
+            </p>
+            <p data-i18n="hero_summary" class="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+              Adaptable bilingual professional with 6+ years across multi-site storage operations, executive support, public-sector administration, CRM coordination, and customer service etiquette.
+            </p>
+
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="copyEmail()" data-i18n="btn_copy_email" class="px-4 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold shadow-sm hover:bg-slate-800 transition-colors">
+                Copy Email
+              </button>
+              <a href="https://www.linkedin.com/in/andrea-ramirez-215461311/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-navy text-sm font-semibold hover:border-indigoAccent transition-colors">
+                LinkedIn &nearr;
+              </a>
+              <button type="button" onclick="openPhotoModal()" data-i18n="btn_replace_photo" class="edit-only hidden px-3 py-2 rounded-xl bg-indigo-50 text-indigoAccent text-xs font-semibold hover:bg-indigo-100">
+                Replace Photo
+              </button>
+              <button id="resetPhotoBtn" type="button" onclick="resetProfilePhoto()" data-i18n="btn_reset_photo" class="edit-only hidden px-3 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold hover:bg-slate-200">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-2xl font-extrabold text-navy">6+ yrs</div>
+            <div data-i18n="stat_exp" class="text-xs font-semibold text-indigoAccent mt-0.5">Global Experience</div>
+            <div data-i18n="stat_exp_sub" class="text-xs text-slate-500 mt-1">Operations, admin &amp; service</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-2xl font-extrabold text-navy">~50</div>
+            <div data-i18n="stat_sites" class="text-xs font-semibold text-indigoAccent mt-0.5">Storage Facilities</div>
+            <div data-i18n="stat_sites_sub" class="text-xs text-slate-500 mt-1">Onepilot / White Label portfolio</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-2xl font-extrabold text-navy">C1</div>
+            <div data-i18n="stat_lang" class="text-xs font-semibold text-indigoAccent mt-0.5">EN / ES Bilingual</div>
+            <div data-i18n="stat_lang_sub" class="text-xs text-slate-500 mt-1">1 of 4 bilingual agents</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-2xl font-extrabold text-navy">ENTJ-A</div>
+            <div data-i18n="stat_disc" class="text-xs font-semibold text-indigoAccent mt-0.5">DISC Technician</div>
+            <div data-i18n="stat_disc_sub" class="text-xs text-slate-500 mt-1">Structured, calm execution</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section id="experience" class="py-14 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <span data-i18n="exp_kicker" class="text-xs font-bold uppercase tracking-wider text-tealAccent">Career Trajectory</span>
+        <div class="flex flex-wrap items-end justify-between gap-2 mt-1 mb-6">
+          <h2 data-i18n="exp_title" class="text-2xl sm:text-3xl font-extrabold text-navy">Work Experience</h2>
+          <p data-i18n="exp_hint" class="text-xs text-slate-500">Click any role to expand or collapse.</p>
+        </div>
+        <div id="experienceList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Skills & Tools -->
+    <section id="skills" class="py-14 bg-surface border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <span data-i18n="skills_kicker" class="text-xs font-bold uppercase tracking-wider text-tealAccent">Capabilities</span>
+        <div class="flex flex-wrap items-center justify-between gap-4 mt-1 mb-6">
+          <h2 data-i18n="skills_title" class="text-2xl sm:text-3xl font-extrabold text-navy">Skills &amp; Tools</h2>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" data-i18n="filter_all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy text-white">All</button>
+            <button type="button" data-filter="ops" data-i18n="filter_ops" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-indigoAccent">Ops &amp; CRM</button>
+            <button type="button" data-filter="comm" data-i18n="filter_comm" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-indigoAccent">Communication</button>
+            <button type="button" data-filter="admin" data-i18n="filter_admin" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-indigoAccent">Admin &amp; AI</button>
+          </div>
+        </div>
+        <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- Credentials & Assessments -->
+    <section id="credentials" class="py-14 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <span data-i18n="creds_kicker" class="text-xs font-bold uppercase tracking-wider text-tealAccent">Verified Records</span>
+        <h2 data-i18n="creds_title" class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Credentials &amp; Assessments</h2>
+        <p data-i18n="creds_subtitle" class="text-sm text-slate-600 mt-1 mb-6 max-w-2xl">
+          Verified language scores, behavioral assessments, and education records. Click any card to inspect details and verification info.
+        </p>
+
+        <div id="credentialsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <p class="mt-6 text-xs text-slate-500 bg-surface border border-slate-200 rounded-xl p-4">
+          <strong data-i18n="itelca_label" class="text-navy">Education Note (ITELCA):</strong>
+          <span data-i18n="itelca_note">Associate's Degree in Nursing Assistant (2018–2021) at Luisa Cáceres de Arismendi Technical Institute (Caracas) is listed in education records; certificate scan not yet attached.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Video Intro -->
+    <section id="video" class="py-14 bg-surface border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <span data-i18n="video_kicker" class="text-xs font-bold uppercase tracking-wider text-tealAccent">Introduction</span>
+        <h2 data-i18n="video_title" class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Video Intro</h2>
+        <p data-i18n="video_desc" class="edit-only hidden text-sm text-slate-600 mt-1 mb-4">
+          Paste a Loom, YouTube, or Google Drive link to preview your introduction video here.
+        </p>
+
+        <div class="edit-only hidden flex flex-col sm:flex-row gap-2 mb-5 max-w-xl">
+          <input id="videoUrlInput" type="url" placeholder="https://www.loom.com/share/..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigoAccent" />
+          <button type="button" onclick="embedVideo()" data-i18n="btn_embed_video" class="px-5 py-2.5 rounded-xl bg-indigoAccent text-white text-sm font-semibold hover:bg-indigo-700">Preview Video</button>
+        </div>
+
+        <div id="videoFrameBox" class="mt-4 aspect-video max-w-3xl rounded-2xl border border-slate-200 bg-white flex flex-col items-center justify-center text-center p-6 shadow-sm">
+          <p data-i18n="video_placeholder_title" class="font-semibold text-navy text-sm sm:text-base">No video link loaded yet</p>
+          <p data-i18n="video_placeholder_sub" class="text-xs text-slate-500 mt-1">Supports Loom, YouTube, and Google Drive share URLs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & References -->
+    <footer id="contact" class="bg-navy text-white py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pb-10 border-b border-slate-800">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-teal-400" data-i18n="contact_kicker">Contact</p>
+            <h2 class="mt-2 text-3xl font-bold">Andrea Ram&iacute;rez</h2>
+            <p class="mt-2 text-sm text-slate-400">Caracas, Venezuela &bull; English / Spanish</p>
+            <div class="mt-5 space-y-2 text-sm">
+              <div><span class="text-slate-400">Email:</span> <a href="mailto:andrearvirtual@gmail.com" class="hover:text-teal-300">andrearvirtual@gmail.com</a></div>
+              <div><span class="text-slate-400">Phone:</span> <a href="tel:+584128218309" class="hover:text-teal-300">+584128218309</a></div>
+              <div><span class="text-slate-400">LinkedIn:</span> <a href="https://www.linkedin.com/in/andrea-ramirez-215461311/" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline">linkedin.com/in/andrea-ramirez-215461311</a></div>
+            </div>
+            <button type="button" onclick="copyEmail()" class="mt-6 px-5 py-2.5 rounded-xl bg-indigoAccent text-white text-sm font-semibold hover:bg-indigo-500 transition-colors" data-i18n="btn_copy_email">
+              Copy Email
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-teal-400" data-i18n="refs_kicker">References</p>
+            <div class="rounded-2xl bg-slate-800/70 border border-slate-700 p-4">
+              <div class="font-semibold">Aquiles Ortega</div>
+              <div class="text-xs text-indigo-300">Senior Technician in Business Administration</div>
+            </div>
+            <div class="rounded-2xl bg-slate-800/70 border border-slate-700 p-4">
+              <div class="font-semibold">Andres Leon</div>
+              <div class="text-xs text-indigo-300">Digitizer</div>
+            </div>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row justify-between text-xs text-slate-500 gap-2">
+          <span>&copy; 2026 Andrea Ram&iacute;rez</span>
+          <span data-i18n="footer_note">Global Bilingual Executive Portfolio</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Credential Modal -->
+  <div id="credModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeCredModal()">
+    <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 id="modalTitle" class="text-lg font-bold text-navy"></h3>
+          <p id="modalMeta" class="text-xs text-tealAccent font-medium mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeCredModal()" class="text-slate-400 hover:text-navy text-2xl leading-none">&times;</button>
+      </div>
+      <p id="modalSummary" class="text-sm text-slate-600 mt-3"></p>
+      <div id="modalPreview" class="mt-4 p-4 rounded-xl bg-surface border border-slate-200 text-sm text-slate-600"></div>
+      <div id="modalVerifyWrap" class="hidden mt-4">
+        <a id="modalVerifyLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-xl bg-indigoAccent text-white text-xs font-semibold hover:bg-indigo-700"></a>
+      </div>
+      <p id="modalPrivacyNote" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800"></p>
+    </div>
+  </div>
+
+  <!-- Photo Crop Modal (owner-only) -->
+  <div id="photoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closePhotoModal()">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6">
+      <h3 data-i18n="photo_modal_title" class="text-lg font-bold text-navy">Upload &amp; Crop Portrait</h3>
+      <p data-i18n="photo_modal_sub" class="text-xs text-slate-500 mt-0.5">Saved locally in your browser (localStorage).</p>
+      <div class="mt-4 flex justify-center">
+        <canvas id="cropCanvas" width="220" height="220" class="rounded-full border border-slate-300 bg-slate-100"></canvas>
+      </div>
+      <div class="mt-4 space-y-2 text-xs text-slate-600">
+        <label class="block font-semibold text-navy" for="profilePhotoInput" data-i18n="btn_choose_file">Choose Image File</label>
+        <input id="profilePhotoInput" type="file" accept="image/*" class="w-full text-xs" />
+        <label class="block pt-2"><span data-i18n="crop_zoom">Zoom</span>
+          <input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1" class="w-full" />
+        </label>
+        <label class="block"><span data-i18n="crop_x">Horizontal</span>
+          <input id="cropX" type="range" min="-150" max="150" value="0" class="w-full" />
+        </label>
+        <label class="block"><span data-i18n="crop_y">Vertical</span>
+          <input id="cropY" type="range" min="-150" max="150" value="0" class="w-full" />
+        </label>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button type="button" onclick="closePhotoModal()" data-i18n="btn_cancel" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Cancel</button>
+        <button type="button" onclick="saveCroppedPhoto()" data-i18n="btn_save_photo" class="px-4 py-2 rounded-xl bg-indigoAccent text-white text-xs font-semibold">Save Portrait</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-xl bg-navy text-white text-xs font-semibold shadow-lg"></div>
+</body>
+</html>
